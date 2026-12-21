@@ -16,7 +16,7 @@ export default function SpeedIndexPage() {
         Speed Index
       </h1>
       <p className="mt-4 text-neutral-600 dark:text-neutral-400">
-        Speed Index is the leaderboard metric used in Logbook Companion team
+        Speed Index is the leaderboard metric used in ReadyAll Training team
         analytics. It blends raw speed and power-to-weight efficiency into a
         single score so coaches can scan a group quickly, then drill into split,
         efficiency, and workload detail before making lineup decisions.

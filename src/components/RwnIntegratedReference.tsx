@@ -15,7 +15,7 @@ export function RwnIntegratedReference() {
     <div className="mx-auto max-w-7xl px-6 py-16">
       <h1 className="text-3xl font-semibold tracking-tight">Rowing Workout Notation (RWN)</h1>
       <p className="mt-4 max-w-4xl text-neutral-600 dark:text-neutral-400">
-        This page follows the same flow used in Logbook Companion: learn the specification clearly,
+        This page follows the same flow used in ReadyAll Training: learn the specification clearly,
         then move into playground-driven examples and validator usage.
       </p>
 
@@ -60,14 +60,14 @@ export function RwnIntegratedReference() {
           <section className="tb-soft-card mt-8 rounded-xl border border-neutral-200 bg-white p-6 dark:border-neutral-800 dark:bg-neutral-950">
             <h3 className="text-lg font-semibold">How to use the validator</h3>
             <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
-              Start with an example, adjust notation, then open the full Logbook Companion validator for
+              Start with an example, adjust notation, then open the full ReadyAll Training validator for
               parser diagnostics, canonical naming, and structured output.
             </p>
             <LcEntryLink
               returnTo="/docs?tab=rwn&rwnSubTab=playground"
               className="mt-4 inline-block rounded-md border border-neutral-300 px-4 py-2 text-sm font-medium hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-900"
             >
-              Open full validator in Logbook Companion
+              Open full validator in ReadyAll Training
             </LcEntryLink>
           </section>
         </>
@@ -92,7 +92,7 @@ export function RwnIntegratedReference() {
                 <h4 className="text-sm font-medium">Reliable tooling and automation</h4>
                 <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400">
                   Structured syntax enables parser validation, canonical names, and template workflows in
-                  Logbook Companion.
+                  ReadyAll Training.
                 </p>
               </div>
               <div className="rounded-lg border border-neutral-300 p-4 dark:border-neutral-700">

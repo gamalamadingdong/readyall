@@ -58,8 +58,8 @@ Current high-priority content tracks include:
 
 ReadyAll is the **hub**, not the workout app itself.
 
-- Logbook Companion handles workout logging, coaching workflows, templates, and analysis.
-- ErgLink handles PM5-connected live floor workflows.
+- ReadyAll Training handles workout logging, coaching workflows, templates, and analysis.
+- ErgLink is the PM5 connectivity library used by ReadyAll Training.
 - ReadyAll provides open education, resource curation, and community governance around the broader rowing ecosystem.
 
 ## Design/IA principles for this repo

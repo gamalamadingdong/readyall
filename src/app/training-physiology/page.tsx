@@ -427,7 +427,7 @@ export default function TrainingPhysiologyPage() {
           <div className="mt-4 overflow-hidden rounded-lg border border-neutral-200 dark:border-neutral-700">
             <Image
               src="/images/powerprofile.png"
-              alt="Power profile from Logbook Companion showing power curve, strengths & weaknesses radar chart, and deviation from expected bar chart"
+              alt="Power profile from ReadyAll Training showing power curve, strengths & weaknesses radar chart, and deviation from expected bar chart"
               width={1232}
               height={580}
               className="w-full h-auto"
@@ -435,7 +435,7 @@ export default function TrainingPhysiologyPage() {
             />
           </div>
           <p className="mt-3 text-xs text-neutral-500 dark:text-neutral-400">
-            <strong>Above:</strong> A real power profile from Logbook Companion. The <em>power curve</em> (top) plots best watts at every
+            <strong>Above:</strong> A real power profile from ReadyAll Training. The <em>power curve</em> (top) plots best watts at every
             distance. The <em>strengths &amp; weaknesses</em> radar (bottom-left) compares your anchor ratios against expected ranges.
             The <em>deviation chart</em> (bottom-right) highlights exactly where you&apos;re above or below expected.
             All of this is built automatically from synced workout data.
@@ -585,7 +585,7 @@ export default function TrainingPhysiologyPage() {
             </div>
           </div>
           <p className="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
-            In Logbook Companion, all of this happens automatically: synced workouts are matched to anchor distances, ratios are
+            In ReadyAll Training, all of this happens automatically: synced workouts are matched to anchor distances, ratios are
             computed, and the profile type, radar chart, power curve, and training prescriptions update in real time.
           </p>
         </div>
