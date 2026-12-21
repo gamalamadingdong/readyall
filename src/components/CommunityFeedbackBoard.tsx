@@ -31,7 +31,7 @@ const ITEM_TYPE_OPTIONS = [
 
 const PRODUCT_AREA_OPTIONS: { value: ProductArea; label: string }[] = [
   { value: 'readyall_hub', label: 'ReadyAll Community Hub' },
-  { value: 'logbook_companion', label: 'Logbook Companion' },
+  { value: 'logbook_companion', label: 'ReadyAll Training' },
   { value: 'erg_link', label: 'ErgLink' },
   { value: 'rwn', label: 'RWN' },
 ];

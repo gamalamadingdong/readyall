@@ -29,7 +29,7 @@ const areas: StrategicArea[] = [
     title: 'Cross-App Signal Routing',
     status: 'next',
     summary:
-      'Route community requests cleanly to ReadyAll Hub, Logbook Companion, ErgLink, or RWN.',
+      'Route community requests cleanly to ReadyAll Hub, ReadyAll Training, ErgLink, or RWN.',
     now: 'Feature requests now include product-area categorization at submit and moderation time.',
     next: 'Introduce per-area queue views and roadmap segmentation for clearer ownership.',
   },

@@ -1,4 +1,8 @@
-# Active Context — Train Better Hub
+# Active Context
+
+## ReadyAll ecosystem rebrand
+
+ReadyAll is the public rowing community and knowledge hub. ReadyAll Training is its athlete and coach application, and ErgLink is the underlying PM5 connectivity library. The web foundation shipped via [ReadyAll PR #3](https://github.com/gamalamadingdong/readyall/pull/3) and [ReadyAll Training PR #264](https://github.com/gamalamadingdong/logbook-companion/pull/264). The owner confirmed a production smoke test. The follow-up aligns the Help, RWN, feedback, and roadmap copy with the current product names. The product anchors, feedback area values, and existing SSO handoff still serve saved links and records.
 
 > Last updated: 2026-02-17
 

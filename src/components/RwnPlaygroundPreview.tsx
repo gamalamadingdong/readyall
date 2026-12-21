@@ -66,7 +66,7 @@ export function RwnPlaygroundPreview() {
     <section className="tb-soft-card mt-8 rounded-xl border border-neutral-200 bg-white p-6 dark:border-neutral-800 dark:bg-neutral-950">
       <h2 className="text-xl font-semibold">Playground-style Example Explorer</h2>
       <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
-        This mirrors the Logbook Companion playground workflow for learning and authoring. Use examples,
+        This mirrors the ReadyAll Training playground workflow for learning and authoring. Use examples,
         edit notation, then validate full parser behavior in-app.
       </p>
 
@@ -122,7 +122,7 @@ export function RwnPlaygroundPreview() {
             spellCheck={false}
           />
           <p className="mt-2 text-xs text-neutral-500">
-            Full parser validation, error diagnostics, and canonical generation are available in the Logbook Companion playground.
+            Full parser validation, error diagnostics, and canonical generation are available in the ReadyAll Training playground.
           </p>
         </div>
 
@@ -143,7 +143,7 @@ export function RwnPlaygroundPreview() {
             returnTo="/docs?tab=rwn&rwnSubTab=playground"
             className="inline-block rounded-md border border-neutral-300 px-3 py-2 text-xs font-medium hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-900"
           >
-            Open full validator in Logbook Companion
+            Open full validator in ReadyAll Training
           </LcEntryLink>
         </div>
       </div>

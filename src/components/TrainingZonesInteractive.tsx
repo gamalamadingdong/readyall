@@ -403,7 +403,7 @@ export default function TrainingZonesInteractive() {
           athlete&apos;s baseline.
         </p>
         <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
-          In Logbook Companion, RWN guidance parameters like{" "}
+          In ReadyAll Training, RWN guidance parameters like{" "}
           <span className="font-mono text-xs">@UT2</span> or{" "}
           <span className="font-mono text-xs">@2k+10</span> resolve to your personal zone
           pace in real time.

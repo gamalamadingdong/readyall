@@ -105,7 +105,7 @@ export function HubAuthForm({ returnTo }: HubAuthFormProps) {
       ) : null}
 
       <p className="mt-6 text-xs text-neutral-500 dark:text-neutral-400">
-        Need a new account? Create one in Logbook Companion, then sign in here with the same credentials.
+        Need a new account? Create one in ReadyAll Training, then sign in here with the same credentials.
       </p>
     </section>
   );
