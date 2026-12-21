@@ -1,28 +1,27 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #f8fafc;
-  --foreground: #0f172a;
-  --accent: #059669;
+  --foreground: #202927;
+  --accent: #00845D;
   --accent-soft: #ecfdf5;
+  --accent-on-fill: #ffffff;
 }
 
 html.dark {
   --background: #09090b;
   --foreground: #e5e7eb;
-  --accent: #34d399;
+  --accent: #56DEB0;
   --accent-soft: #064e3b;
+  --accent-on-fill: #202927;
 }
 
 body {
   @apply bg-neutral-50 text-neutral-900 antialiased;
   color: var(--foreground);
   background: var(--background);
-  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-}
-
-html.dark body {
-  @apply bg-neutral-950 text-neutral-50;
 }
 
 a {
@@ -41,4 +40,13 @@ a {
 
 .tb-soft-card {
   box-shadow: 0 1px 0 rgba(15, 23, 42, 0.03), 0 6px 20px rgba(15, 23, 42, 0.04);
+}
+
+.readyall-training-link {
+  background: var(--accent);
+  color: var(--accent-on-fill);
+}
+
+.readyall-training-link:hover {
+  background: color-mix(in srgb, var(--accent) 88%, var(--foreground));
 }

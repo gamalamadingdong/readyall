@@ -105,3 +105,7 @@ npm run build
 ---
 
 If this README and in-app IA ever diverge, treat the docs architecture in `src/app/docs` and `working-memory/activeContext.md` as the source of truth for current direction.
+
+## Brand assets
+
+The files in `public/brand/` come from the [approved ReadyAll brand package](https://github.com/gamalamadingdong/logbook-companion/blob/b5de46c/docs/ReadyAll-updated.zip). The hub serves its own copy of the supplied wordmark variants and icon sizes.

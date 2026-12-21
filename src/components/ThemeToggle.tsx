@@ -1,43 +1,40 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createClient } from '@supabase/supabase-js';
 
-type ThemePreference = 'light' | 'dark' | 'system';
-type ResolvedTheme = 'light' | 'dark';
+import {
+  isThemePreference, SYSTEM_DARK_QUERY, THEME_STORAGE_KEY, type ThemePreference,
+} from '@/lib/theme';
 
 type ProfileRow = {
-  user_id: string;
   preferences?: Record<string, unknown> | null;
 };
 
-const THEME_STORAGE_KEY = 'readyall_theme_preference';
-
-const getStoredTheme = (): ThemePreference | null => {
-  if (typeof window === 'undefined') return null;
-  const value = window.localStorage.getItem(THEME_STORAGE_KEY);
-  return value === 'light' || value === 'dark' || value === 'system' ? value : null;
-};
-
-const applyTheme = (theme: ResolvedTheme) => {
-  const root = document.documentElement;
-  root.classList.toggle('dark', theme === 'dark');
-  root.classList.toggle('light', theme === 'light');
-  root.style.colorScheme = theme;
-};
-
-const resolveTheme = (preference: ThemePreference, prefersDark: boolean): ResolvedTheme => {
-  if (preference === 'system') {
-    return prefersDark ? 'dark' : 'light';
+function getStoredTheme(): ThemePreference | null {
+  try {
+    const value = window.localStorage.getItem(THEME_STORAGE_KEY);
+    return isThemePreference(value) ? value : null;
+  } catch {
+    return null;
   }
+}
 
-  return preference;
-};
+function storeTheme(preference: ThemePreference) {
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, preference);
+  } catch {
+    // The selection remains usable when storage is unavailable.
+  }
+}
 
-const getProfileTheme = (profile: ProfileRow | null): ThemePreference | null => {
-  const pref = profile?.preferences?.theme;
-  return pref === 'light' || pref === 'dark' || pref === 'system' ? pref : null;
-};
+function applyTheme(preference: ThemePreference) {
+  const dark = preference === 'dark' ||
+    (preference === 'system' && window.matchMedia(SYSTEM_DARK_QUERY).matches);
+  const root = document.documentElement;
+  root.classList.toggle('dark', dark);
+  root.style.colorScheme = dark ? 'dark' : 'light';
+}
 
 const getSupabaseClient = () => {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -49,80 +46,54 @@ const getSupabaseClient = () => {
 
 export function ThemeToggle() {
   const [themePreference, setThemePreference] = useState<ThemePreference>('light');
-  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>('light');
-  const [isInitialized, setIsInitialized] = useState(false);
-
+  const selectedOnThisPage = useRef(false);
   const supabase = useMemo(() => getSupabaseClient(), []);
 
   useEffect(() => {
-    let isMounted = true;
+    let active = true;
+    queueMicrotask(() => {
+      if (active && !selectedOnThisPage.current) setThemePreference(getStoredTheme() ?? 'light');
+    });
 
-    const initialize = async () => {
-      const storedTheme = getStoredTheme();
-      let profileTheme: ThemePreference | null = null;
+    const reconcileProfileTheme = async () => {
+      if (!supabase) return;
+      const { data: authData } = await supabase.auth.getUser();
+      const userId = authData.user?.id;
+      if (!userId) return;
 
-      if (supabase) {
-        const { data: authData } = await supabase.auth.getUser();
-        const userId = authData.user?.id;
-
-        if (userId) {
-          const { data: profileData } = await supabase
-            .from('user_profiles')
-            .select('user_id, preferences')
-            .eq('user_id', userId)
-            .maybeSingle();
-
-          profileTheme = getProfileTheme((profileData as ProfileRow | null) ?? null);
-        }
+      const { data: profile } = await supabase
+        .from('user_profiles')
+        .select('preferences')
+        .eq('user_id', userId)
+        .maybeSingle();
+      const preference = (profile as ProfileRow | null)?.preferences?.theme;
+      if (active && !selectedOnThisPage.current && isThemePreference(preference)) {
+        applyTheme(preference);
+        storeTheme(preference);
+        setThemePreference(preference);
       }
-
-      const nextThemePreference = profileTheme ?? storedTheme ?? 'light';
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const nextResolvedTheme = resolveTheme(nextThemePreference, prefersDark);
-
-      if (!isMounted) return;
-      setThemePreference(nextThemePreference);
-      setResolvedTheme(nextResolvedTheme);
-      applyTheme(nextResolvedTheme);
-      window.localStorage.setItem(THEME_STORAGE_KEY, nextThemePreference);
-      setIsInitialized(true);
     };
 
-    void initialize();
-
+    void reconcileProfileTheme();
     return () => {
-      isMounted = false;
+      active = false;
     };
   }, [supabase]);
 
   useEffect(() => {
-    if (!isInitialized) return;
-
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
-    const updateResolvedTheme = () => {
-      const nextResolvedTheme = resolveTheme(themePreference, mediaQuery.matches);
-      setResolvedTheme(nextResolvedTheme);
-      applyTheme(nextResolvedTheme);
-      window.localStorage.setItem(THEME_STORAGE_KEY, themePreference);
-    };
-
-    updateResolvedTheme();
-
-    if (themePreference === 'system') {
-      mediaQuery.addEventListener('change', updateResolvedTheme);
-      return () => mediaQuery.removeEventListener('change', updateResolvedTheme);
-    }
-  }, [themePreference, isInitialized]);
+    if (themePreference !== 'system') return;
+    const query = window.matchMedia(SYSTEM_DARK_QUERY);
+    const update = () => applyTheme('system');
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, [themePreference]);
 
   const handleChange = async (nextTheme: ThemePreference) => {
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const nextResolvedTheme = resolveTheme(nextTheme, prefersDark);
-
+    selectedOnThisPage.current = true;
     setThemePreference(nextTheme);
-    setResolvedTheme(nextResolvedTheme);
-    applyTheme(nextResolvedTheme);
-    window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    applyTheme(nextTheme);
+    storeTheme(nextTheme);
 
     if (!supabase) return;
 
@@ -167,12 +138,11 @@ export function ThemeToggle() {
       <span>Theme</span>
       <select
         aria-label="Theme preference"
-        className="rounded-md border border-neutral-300 bg-white px-2 py-1 text-xs text-neutral-900 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
+        className="rounded-md border border-neutral-300 bg-white px-2 py-1 min-h-9 text-xs text-neutral-900 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
         value={themePreference}
-        disabled={!isInitialized}
         onChange={(event) => {
           const value = event.target.value;
-          if (value === 'light' || value === 'dark' || value === 'system') {
+          if (isThemePreference(value)) {
             void handleChange(value);
           }
         }}
@@ -181,7 +151,6 @@ export function ThemeToggle() {
         <option value="dark">Dark</option>
         <option value="system">System</option>
       </select>
-      <span className="text-[10px] text-neutral-500 dark:text-neutral-400">({resolvedTheme})</span>
     </label>
   );
 }
