@@ -135,10 +135,10 @@ export function ThemeToggle() {
 
   return (
     <label className="inline-flex items-center gap-2 text-xs text-neutral-600 dark:text-neutral-300">
-      <span>Theme</span>
+      <span className="sr-only sm:not-sr-only">Theme</span>
       <select
         aria-label="Theme preference"
-        className="rounded-md border border-neutral-300 bg-white px-2 py-1 min-h-9 text-xs text-neutral-900 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
+        className="rounded-md border border-neutral-300 bg-white px-1 py-1 min-[360px]:px-2 min-h-11 sm:min-h-9 text-xs text-neutral-900 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
         value={themePreference}
         onChange={(event) => {
           const value = event.target.value;

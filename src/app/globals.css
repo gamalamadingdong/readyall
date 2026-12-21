@@ -6,7 +6,6 @@
   --background: #f8fafc;
   --foreground: #202927;
   --accent: #00845D;
-  --accent-soft: #ecfdf5;
   --accent-on-fill: #ffffff;
 }
 
@@ -14,7 +13,6 @@ html.dark {
   --background: #09090b;
   --foreground: #e5e7eb;
   --accent: #56DEB0;
-  --accent-soft: #064e3b;
   --accent-on-fill: #202927;
 }
 
@@ -30,12 +28,6 @@ a {
 
 .tb-accent-text {
   color: var(--accent);
-}
-
-.tb-accent-chip {
-  color: var(--accent);
-  background: var(--accent-soft);
-  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
 .tb-soft-card {

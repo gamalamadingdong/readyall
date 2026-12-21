@@ -45,17 +45,17 @@ function Header() {
     <header className="sticky top-0 z-20 border-b border-neutral-200/80 bg-white/85 backdrop-blur dark:border-neutral-800 dark:bg-neutral-950/80">
       <nav aria-label="Main" className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-3 py-3 sm:px-6">
         <Link href="/" aria-label="ReadyAll home" className="flex min-h-11 shrink-0 items-center">
-          <Image src="/brand/readyall.svg" alt="" width={2448} height={571} loading="eager" className="h-auto w-28 dark:hidden sm:w-36" />
-          <Image src="/brand/readyall-dark.svg" alt="" width={2448} height={571} loading="eager" className="hidden h-auto w-28 dark:block sm:w-36" />
+          <Image src="/brand/readyall.svg" alt="" width={2448} height={571} loading="eager" className="h-auto w-24 dark:hidden min-[360px]:w-28 sm:w-36" />
+          <Image src="/brand/readyall-dark.svg" alt="" width={2448} height={571} loading="eager" className="hidden h-auto w-24 dark:block min-[360px]:w-28 sm:w-36" />
         </Link>
-        <div className="order-3 flex w-full flex-wrap items-center gap-x-4 gap-y-1 text-sm text-neutral-600 dark:text-neutral-300 lg:order-none lg:w-auto">
+        <div className="order-3 flex w-full flex-wrap items-center gap-x-2 gap-y-1 text-sm min-[360px]:gap-x-2.5 sm:gap-x-4 text-neutral-600 dark:text-neutral-300 lg:order-none lg:w-auto">
           <Link href="/products" className="inline-flex min-h-11 items-center hover:text-neutral-950 dark:hover:text-white">Apps</Link>
           <Link href="/community" className="inline-flex min-h-11 items-center hover:text-neutral-950 dark:hover:text-white">Community</Link>
           <Link href="/docs" className="inline-flex min-h-11 items-center hover:text-neutral-950 dark:hover:text-white">Docs</Link>
           <AuthStatus />
           <ThemeToggle />
         </div>
-        <LcEntryLink className="readyall-training-link inline-flex min-h-11 items-center rounded-md px-2.5 text-sm font-medium sm:px-4">
+        <LcEntryLink className="readyall-training-link inline-flex min-h-11 items-center rounded-md px-2.5 text-xs font-medium min-[360px]:text-sm sm:px-4">
           Open ReadyAll Training
         </LcEntryLink>
       </nav>

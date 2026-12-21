@@ -38,7 +38,7 @@ export function AuthStatus() {
   }
 
   return (
-    <a href="/auth" className="hover:text-neutral-950 dark:hover:text-white">
+    <a href="/auth" className="inline-flex min-h-11 items-center hover:text-neutral-950 dark:hover:text-white">
       Sign In
     </a>
   );

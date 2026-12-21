@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function ProductsPage() {
   return (
-    <div className="mx-auto max-w-7xl px-6 py-16">
+    <div className="mx-auto max-w-7xl px-6 py-8 sm:py-16">
       <h1 className="text-3xl font-bold">Apps</h1>
       <p className="mt-4 text-neutral-600 dark:text-neutral-400">
         ReadyAll Training is the athlete and coach application in the ReadyAll ecosystem.
@@ -16,15 +16,7 @@ export default function ProductsPage() {
         to work in your training.
       </p>
 
-      <div className="mt-6 rounded-lg border border-neutral-200 dark:border-neutral-800 p-5">
-        <p className="text-sm text-neutral-600 dark:text-neutral-400">
-          Current emphasis: improve real-world utility first, then iterate with
-          community feedback across all three ReadyAll pillars: knowledge,
-          apps/tools, and standards.
-        </p>
-      </div>
-
-      <div className="mt-12 grid gap-12">
+      <div className="mt-10 grid gap-12">
         <section id="logbook-companion">
           <h2 className="text-2xl font-semibold">ReadyAll Training</h2>
           <p className="mt-2 text-neutral-600 dark:text-neutral-400">
@@ -38,7 +30,7 @@ export default function ProductsPage() {
             <li>Template-based workout categorization and repeatable programming</li>
             <li>Athlete + coach workflows with roster-aware team management</li>
           </ul>
-          <LcEntryLink className="mt-4 inline-block rounded-md readyall-training-link px-6 py-2">
+          <LcEntryLink className="readyall-training-link mt-4 inline-flex min-h-11 items-center rounded-md px-5 text-sm font-medium">
             Open ReadyAll Training →
           </LcEntryLink>
         </section>
