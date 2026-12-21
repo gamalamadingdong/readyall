@@ -3,25 +3,21 @@ import { LcEntryLink } from "@/components/LcEntryLink";
 
 export default function Home() {
   return (
-    <div className="mx-auto max-w-7xl px-6 py-16">
-      <section className="tb-soft-card rounded-2xl border border-neutral-200 bg-white px-8 py-12 dark:border-neutral-800 dark:bg-neutral-950">
-        <p className="tb-accent-chip inline-flex rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider">
-          readyall.org · open rowing community hub
-        </p>
-        <h1 className="mt-3 max-w-4xl text-4xl font-semibold tracking-tight sm:text-5xl">
-          An open rowing resource for knowledge, tools, and standards.
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-16">
+      <section className="tb-soft-card rounded-2xl border border-neutral-200 bg-white px-5 py-8 sm:px-8 sm:py-12 dark:border-neutral-800 dark:bg-neutral-950">
+        <h1 className="max-w-4xl text-3xl font-semibold tracking-tight sm:text-5xl">
+          Rowing knowledge, tools, and shared standards.
         </h1>
-        <p className="mt-5 max-w-3xl text-lg text-neutral-600 dark:text-neutral-400">
-          ReadyAll brings together practical data and knowledge, useful apps and
-          tools, and shared standards like RWN so athletes, coaches, and rowing
-          enthusiasts can build from the same foundation.
+        <p className="mt-4 max-w-3xl text-base text-neutral-600 dark:text-neutral-400 sm:text-lg">
+          Explore rowing education, resources, and shared standards on ReadyAll.
+          Use ReadyAll Training to plan, log, and analyze training on your own or with a team.
         </p>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-wrap gap-3">
           <LcEntryLink
-            className="rounded-md bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-white"
+            className="readyall-training-link inline-flex min-h-11 items-center rounded-md px-5 text-sm font-medium"
             returnTo="/"
           >
-            Open Logbook Companion
+            Open ReadyAll Training
           </LcEntryLink>
           <a
             href="/docs"
@@ -40,9 +36,6 @@ export default function Home() {
 
       <section className="mt-14 rounded-2xl border border-neutral-200 bg-white p-8 dark:border-neutral-800 dark:bg-neutral-950">
         <h2 className="text-2xl font-semibold">Core ReadyAll pillars</h2>
-        <p className="mt-3 max-w-3xl text-neutral-600 dark:text-neutral-400">
-          These are the three foundations we&apos;re building in public with the community.
-        </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <a href="/docs" className="rounded-lg border border-neutral-300 p-4 text-sm font-medium hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-900">
             Data + Knowledge (Docs, plans, physiology, technique) →
@@ -51,21 +44,21 @@ export default function Home() {
             Standards (RWN and shared workout language) →
           </a>
           <a href="/products" className="rounded-lg border border-neutral-300 p-4 text-sm font-medium hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-900">
-            Apps + Tools (Logbook Companion, ErgLink, workflows) →
+            Apps + Tools (ReadyAll Training and PM5 connectivity) →
           </a>
         </div>
       </section>
 
       <section className="mt-14 grid gap-8 md:grid-cols-2">
         <ProductCard
-          title="Logbook Companion"
-          description="Workout logging, Concept2 sync, analytics, workout templates, and coach workflows in one web app."
+          title="ReadyAll Training"
+          description="Training plans, workout programming, Concept2 sync, performance analysis, and coaching tools for athletes and teams."
           href="/products#logbook-companion"
           cta="View details"
         />
         <ProductCard
           title="ErgLink"
-          description="PM5 companion app for live data workflows, interval programming, and on-the-floor session utility."
+          description="The connectivity library behind ReadyAll Training’s Concept2 PM5 integration."
           href="/products#erglink"
           cta="View details"
         />

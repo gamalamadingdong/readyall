@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { APP_DOMAINS } from '@/lib/types/shared';
 import { supabase } from '@/lib/types/supabase';
 
 type LcEntryLinkProps = {
@@ -8,8 +9,6 @@ type LcEntryLinkProps = {
   children: React.ReactNode;
   returnTo?: string;
 };
-
-const DEFAULT_LC_BASE = 'https://logbook.train-better.app';
 
 function normalizeLcBase(url: string): string {
   return url.endsWith('/') ? url.slice(0, -1) : url;
@@ -35,10 +34,7 @@ export function LcEntryLink({ className, children, returnTo = '/' }: LcEntryLink
   const [isSignedIn, setIsSignedIn] = useState(false);
   const [isRedirecting, setIsRedirecting] = useState(false);
 
-  const lcBase = useMemo(() => {
-    const envBase = process.env.NEXT_PUBLIC_LC_URL || DEFAULT_LC_BASE;
-    return normalizeLcBase(envBase);
-  }, []);
+  const lcBase = normalizeLcBase(APP_DOMAINS.lc);
 
   const lcReturnTo = useMemo(() => normalizeReturnToPath(returnTo), [returnTo]);
 
